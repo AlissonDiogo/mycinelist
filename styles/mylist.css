@@ -1,0 +1,63 @@
+main {
+    margin: 10px 20px 20px 20px;
+}
+
+.actions-container {
+    text-align: right;
+}
+
+.add-movie-button {
+    background-color: #e11d48;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.add-movie-button:hover {
+    background-color: #ff8890;
+}
+
+.main-container .tabs-container ul {
+    display: flex;
+
+}
+
+.main-container .tabs-container ul {
+    list-style: none;
+    gap: 20px;
+    padding: 0;
+}
+
+.main-container .tabs-container ul li {
+    cursor: pointer;
+    padding: 10px 20px;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.main-container .tabs-container ul li:hover {
+    background-color: #e11d48;
+    color: #fff;
+}
+
+.main-container .tabs-container ul li.active {
+    background-color: #e11d48;
+    color: #fff;
+}
+
+.main-container .movies-container {
+    margin-top: 20px;
+}
+
+.main-container .movies-container ul {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+
+.main-container .movies-container ul li {
+  list-style: none;
+}

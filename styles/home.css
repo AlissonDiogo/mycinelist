@@ -1,0 +1,82 @@
+.number {
+  font-size: 4.3rem;
+  font-weight: 500;
+  margin-bottom: -20px;
+  color: #d4e4fa;
+}
+
+main {
+  margin: 40px 20px 20px 20px;
+}
+
+.number-description {
+  font-size: 2rem;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+card-custom {
+  flex: 1;
+}
+
+.container-number-card {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 0;
+}
+
+.container-card {
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  color: #ffb3b6;
+  width: 100%;
+}
+
+.cabecalho-card {
+  display: flex;
+  justify-content: space-between;
+  /* gap: 180px; */
+}
+
+.cabecalho-card h2 {
+  font-weight: 400;
+  font-size: 1.2rem;
+}
+
+.cabecalho-card-icon {
+  font-size: 2rem;
+}
+
+.cabecalho-card-icon {
+  color: #e11d48;
+}
+
+.cabecalho-card-icon span {
+  font-size: 30px;
+}
+
+/* container-continue-watching */
+
+.container-continue-watching ul {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+
+.container-continue-watching ul li {
+  list-style: none;
+}
+
+.container-continue-watching h2 {
+  color: #d4e4fa;
+  margin-bottom: 20px;
+  margin-top: 40px;
+}
+

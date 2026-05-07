@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - My CineList</title>
+    <link rel="stylesheet" href="styles/global.css" />
+    <link rel="stylesheet" href="styles/login.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Material icons -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+    />
+  </head>
+  <body class="login-layout">
+    <header class="login-header">
+      <h1>My CineList</h1>
+      <div class="help-icon">
+        <span class="material-symbols-outlined">help</span>
+      </div>
+    </header>
+
+    <main class="login-main">
+      <div class="login-card">
+        <h2>Bem vindo de volta</h2>
+
+        <div class="tabs">
+          <button id="tab-entrar" class="tab active">Entrar</button>
+          <button id="tab-cadastrar" class="tab">Cadastrar-se</button>
+        </div>
+
+        <form action="#" class="login-form active">
+          <div class="input-group">
+            <span class="material-symbols-outlined icon">mail</span>
+            <input type="email" placeholder="Email" required />
+          </div>
+
+          <div class="input-group">
+            <span class="material-symbols-outlined icon">lock</span>
+            <input type="password" placeholder="Senha" required />
+          </div>
+
+          <div class="form-options">
+            <a href="#" class="forgot-password">Esqueceu a senha?</a>
+          </div>
+
+          <button type="submit" class="btn-submit">
+            Entrar
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </button>
+        </form>
+
+        <form class="register-form">
+          <div class="input-group">
+            <span class="material-symbols-outlined icon">person</span>
+            <input type="text" placeholder="Nome" required />
+          </div>
+
+          <div class="input-group">
+            <span class="material-symbols-outlined icon">mail</span>
+            <input type="email" placeholder="Email" required />
+          </div>
+
+          <div class="input-group">
+            <span class="material-symbols-outlined icon">lock</span>
+            <input type="password" placeholder="Senha" required />
+          </div>
+
+          <button type="submit" class="btn-submit">
+            Cadastrar-se
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </button>
+        </form>
+
+        <fieldset class="social-login-legend">
+          <legend>Ou continue com</legend>
+        </fieldset>
+
+        <div class="social-login">
+          <button class="btn-social">
+            <a href="pages/home.html">
+              <span
+                class="material-symbols-outlined"
+                style="font-size: 1.2rem; color: #ea4335"
+                >campaign</span
+              >
+              Google
+            </a>
+          </button>
+          <!-- <button class="btn-social">
+             <span class="material-symbols-outlined" style="font-size: 1.2rem;">apple</span> Apple
+          </button> -->
+        </div>
+      </div>
+    </main>
+  </body>
+
+  <script lang="js">
+    const tabEntrar = document.getElementById("tab-entrar");
+    const tabCadastrar = document.getElementById("tab-cadastrar");
+    const loginForm = document.querySelector(".login-form");
+    const registerForm = document.querySelector(".register-form");
+
+    tabEntrar.addEventListener("click", () => {
+      tabEntrar.classList.add("active");
+      tabCadastrar.classList.remove("active");
+      loginForm.classList.add("active");
+      registerForm.classList.remove("active");
+    });
+
+    tabCadastrar.addEventListener("click", () => {
+      tabCadastrar.classList.add("active");
+      tabEntrar.classList.remove("active");
+      loginForm.classList.remove("active");
+      registerForm.classList.add("active");
+    });
+  </script>
+</html>

@@ -1,0 +1,38 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #051424;
+  color: #fff;
+  font-family: "Be Vietnam Pro", sans-serif;
+}
+
+body * {
+  font-family: "Be Vietnam Pro", sans-serif;
+}
+
+.flex {
+  display: flex;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.flex-column {
+  flex-direction: column;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.align-center {
+  align-items: center;
+}
+
+.flex-start {
+  justify-content: flex-start;
+}
