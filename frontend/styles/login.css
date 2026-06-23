@@ -215,3 +215,15 @@
   flex-direction: column;
   gap: 16px;
 }
+
+@media (max-width: 768px) {
+  .login-header {
+    padding: 15px 20px;
+  }
+  .login-main {
+    padding: 15px;
+  }
+  .login-card {
+    padding: 25px 20px;
+  }
+}

@@ -80,3 +80,16 @@ card-custom {
   margin-top: 40px;
 }
 
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+  }
+  .container-continue-watching ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .container-continue-watching h2 {
+    text-align: center;
+  }
+}
+

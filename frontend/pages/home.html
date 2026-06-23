@@ -22,6 +22,8 @@
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
     />
     <script src="../scripts/card.js" defer></script>
+    <script src="../scripts/home.js" defer></script>
+    <script src="../scripts/navbar.js" defer></script>
   </head>
   <body>
     <header>
@@ -35,7 +37,10 @@
           <li><a href="discover.html">Descobrir</a></li>
         </ul>
         <div class="container-profile">
-          <p><a href="../index.html">Alisson</a></p>
+          <p id="user-name-display"><a href="#">Alisson</a></p>
+          <button id="btn-logout" class="btn-logout" title="Sair">
+            <span class="material-symbols-outlined">logout</span>
+          </button>
         </div>
       </nav>
     </header>
@@ -97,42 +102,8 @@
 
         <div class="container-continue-watching">
           <h2>Continue assistindo</h2>
-          <ul>
-            <li>
-              <div class="image-wrapper">
-                <img
-                  src="../public/imagens/banner-filme1.jpg"
-                  alt="Poster do filme spider-man"
-                  width="300"
-                  height="400"
-                />
-                <div class="overlay"></div>
-                <div class="content-overlay">
-                  <h3>Homem aranha</h3>
-                  <p>Continuar de 1h 20m</p>
-                </div>
-                <div class="gray-bar"></div>
-                <div class="red-bar" style="width: 80%"></div>
-              </div>
-            </li>
-
-            <li>
-              <div class="image-wrapper">
-                <img
-                  src="../public/imagens/banner-filme2.jpg"
-                  alt="Poster do filme Mercenários 3"
-                  width="300"
-                  height="400"
-                />
-                <div class="overlay"></div>
-                <div class="content-overlay">
-                  <h3>Mercenários 3</h3>
-                  <p>Continuar de 50m</p>
-                </div>
-                <div class="gray-bar"></div>
-                <div class="red-bar" style="width: 40%"></div>
-              </div>
-            </li>
+          <ul id="continue-watching-list">
+            <!-- Filmes carregados dinamicamente pelo home.js -->
           </ul>
         </div>
       </div>

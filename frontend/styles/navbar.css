@@ -50,4 +50,42 @@ nav.navbar ul li a {
 
 .container-profile {
   margin-right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.btn-logout {
+  background: transparent;
+  border: none;
+  color: #e11d48;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  border-radius: 50%;
+  transition: background-color 0.3s ease;
+}
+
+.btn-logout:hover {
+  background-color: rgba(225, 29, 72, 0.1);
+}
+
+@media (max-width: 768px) {
+  nav.navbar {
+    flex-direction: column;
+    padding: 15px 20px;
+    gap: 15px;
+  }
+  nav.navbar h1 {
+    margin-left: 0;
+  }
+  nav.navbar ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .container-profile {
+    margin-right: 0;
+  }
 }

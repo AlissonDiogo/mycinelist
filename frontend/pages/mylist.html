@@ -15,6 +15,12 @@
       href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
       rel="stylesheet"
     />
+    <!-- Material icons -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+    />
+    <script src="../scripts/navbar.js" defer></script>
   </head>
   <body>
     <header>
@@ -28,60 +34,49 @@
           <li><a href="discover.html">Descobrir</a></li>
         </ul>
         <div class="container-profile">
-          <p>Alisson</p>
+          <p id="user-name-display"><a href="#">Alisson</a></p>
+          <button id="btn-logout" class="btn-logout" title="Sair">
+            <span class="material-symbols-outlined">logout</span>
+          </button>
         </div>
       </nav>
     </header>
 
     <main>
       <div class="actions-container">
-        <button class="add-movie-button">Adicionar filme</button>
+        <a href="discover.html">
+          <button class="add-movie-button">Adicionar filme</button>
+        </a>
       </div>
       <div class="main-container">
         <div class="tabs-container">
           <ul>
-            <li class="active">Para assistir</li>
-            <li>Assistindo</li>
-            <li>Finalizados</li>
+            <li class="active" data-status="para-assistir">Para assistir</li>
+            <li data-status="assistindo">Assistindo</li>
+            <li data-status="finalizados">Finalizados</li>
           </ul>
         </div>
 
         <div class="movies-container">
-          <ul>
-            <li>
-              <div class="image-wrapper">
-                <img
-                  src="../public/imagens/banner-filme1.jpg"
-                  alt="Poster do filme spider-man"
-                  width="300"
-                  height="400"
-                />
-                <div class="overlay"></div>
-                <div class="content-overlay">
-                  <h3>Homem aranha</h3>
-                  <p>1º</p>
-                </div>
-              </div>
-            </li>
-
-            <li>
-              <div class="image-wrapper">
-                <img
-                  src="../public/imagens/banner-filme2.jpg"
-                  alt="Poster do filme Mercenários 3"
-                  width="300"
-                  height="400"
-                />
-                <div class="overlay"></div>
-                <div class="content-overlay">
-                  <h3>Mercenários 3</h3>
-                  <p>2º</p>
-                </div>
-              </div>
-            </li>
+          <ul id="my-movies-list">
+            <!-- Filmes serão carregados aqui via JS -->
           </ul>
         </div>
       </div>
     </main>
+
+    <div id="edit-time-modal" class="modal hidden">
+      <div class="modal-content">
+        <h2>Editar Progresso</h2>
+        <p>Informe o tempo atual do filme (em minutos):</p>
+        <input type="number" id="movie-time-input" min="0" placeholder="Ex: 45" />
+        <div class="modal-actions">
+          <button id="btn-cancel-edit">Cancelar</button>
+          <button id="btn-save-edit">Salvar</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="../scripts/mylist.js"></script>
   </body>
 </html>
