@@ -7,7 +7,7 @@ const app = express();
 const port = 3000;
 
 app.use(cors());
-app.use(express.json()); // To parse JSON bodies
+app.use(express.json());
 
 app.get("/", (req, res) => {
   res.send("Hello World!");
@@ -57,34 +57,39 @@ app.get("/api/movies/search", async (req, res) => {
   }
 });
 
-const usersFilePath = path.join(__dirname, "users.txt");
+const usersFilePath = path.join(__dirname, "users.json");
+
+const getUsers = () => {
+  if (!fs.existsSync(usersFilePath)) {
+    fs.writeFileSync(usersFilePath, JSON.stringify([]));
+  }
+  const fileContent = fs.readFileSync(usersFilePath, "utf8");
+  return fileContent ? JSON.parse(fileContent) : [];
+};
+
+const saveUsers = (users) => {
+  fs.writeFileSync(usersFilePath, JSON.stringify(users, null, 2));
+};
 
 app.post("/api/register", (req, res) => {
   const { nome, email, senha } = req.body;
 
   if (!nome || !email || !senha) {
-    return res.status(400).json({ error: "Nome, email e senha são obrigatórios." });
+    return res
+      .status(400)
+      .json({ error: "Nome, email e senha são obrigatórios." });
   }
 
-  // Ensure file exists
-  if (!fs.existsSync(usersFilePath)) {
-    fs.writeFileSync(usersFilePath, "");
-  }
+  const users = getUsers();
 
-  const users = fs.readFileSync(usersFilePath, "utf8").split("\n").filter(Boolean);
-  
-  // Check if email already exists
-  const emailExists = users.some(userLine => {
-    const [_, userEmail] = userLine.split(";");
-    return userEmail === email;
-  });
+  const emailExists = users.some((user) => user.email === email);
 
   if (emailExists) {
     return res.status(400).json({ error: "Email já cadastrado." });
   }
 
-  const newUserLine = `${nome};${email};${senha}\n`;
-  fs.appendFileSync(usersFilePath, newUserLine);
+  users.push({ nome, email, senha });
+  saveUsers(users);
 
   res.status(201).json({ message: "Usuário cadastrado com sucesso!" });
 });
@@ -96,23 +101,14 @@ app.post("/api/login", (req, res) => {
     return res.status(400).json({ error: "Email e senha são obrigatórios." });
   }
 
-  if (!fs.existsSync(usersFilePath)) {
-    return res.status(401).json({ error: "Credenciais inválidas." });
-  }
+  const users = getUsers();
 
-  const users = fs.readFileSync(usersFilePath, "utf8").split("\n").filter(Boolean);
-  
-  let foundUser = null;
-  for (const userLine of users) {
-    const [userNome, userEmail, userSenha] = userLine.split(";");
-    if (userEmail === email && userSenha === senha) {
-      foundUser = { nome: userNome, email: userEmail };
-      break;
-    }
-  }
+  const foundUser = users.find(
+    (user) => user.email === email && user.senha === senha
+  );
 
   if (foundUser) {
-    res.json({ message: "Login realizado com sucesso!", user: foundUser });
+    res.json({ message: "Login realizado com sucesso!", user: { nome: foundUser.nome, email: foundUser.email } });
   } else {
     res.status(401).json({ error: "Credenciais inválidas." });
   }
